@@ -1,3 +1,4 @@
+import EserciziOOP2.Anagrafica.Persona;
 import TestModificatori.Test;
 
 public class Main {
@@ -46,8 +47,14 @@ public class Main {
         for (Veicolo v : veicoli) {
             System.out.println(v.infoDettagli());
         }
+        System.out.println("\n---------------ESERCIZI---------------");
 
         // SOLUZIONE ESERCIZI
+        Persona p1 = new Persona("Laura", "Patino", "Milano", "PTNLLS98R55F200Z");
+        System.out.println("Nome: " + p1.nome);
+        //System.out.println("Cognome: " + p1.cognome); //protected visibile alle sotto-classi ovunque si trovino
+        //System.out.println("Città: " + p1.citta); //package visibile solo all'interno del package di definizione
+        //System.out.println("CF: " + p1.codiceFiscale); //private visibile solo all'interno della classe
 
 
     }
