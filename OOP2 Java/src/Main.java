@@ -50,11 +50,35 @@ public class Main {
         System.out.println("\n---------------ESERCIZI---------------");
 
         // SOLUZIONE ESERCIZI
+        // Es. 1.4
         Persona p1 = new Persona("Laura", "Patino", "Milano", "PTNLLS98R55F200Z");
         System.out.println("Nome: " + p1.nome);
         //System.out.println("Cognome: " + p1.cognome); //protected visibile alle sotto-classi ovunque si trovino
         //System.out.println("Città: " + p1.citta); //package visibile solo all'interno del package di definizione
         //System.out.println("CF: " + p1.codiceFiscale); //private visibile solo all'interno della classe
+
+        // Es.1.5
+        System.out.println(p1.scheda());
+        if (p1.setCodiceFiscale("abc")) {
+            System.out.println("Modifica CF completata!");
+        }
+        if (p1.setCodiceFiscale(" rssmra80a01l117y")) System.out.println("Modifica CF completata!");
+        else System.out.println("Impossibile modificare il CF");
+        System.out.println(p1.getCodiceFiscale());
+
+        /* Es. 1.6 costruire una tabella con i 4 modificatori e per ciascuno indicare se l'accesso è consentito:
+         - dalla stessa classe,
+         - da una classe dello stesso package,
+         - da una sottoclasse di un altro package,
+         - da una qualsiasi altra classe
+
+         _________________|stessa classe| == package |sotto-classe != package |altre classi|
+         public           |     si      |     si     |            si          |     si     |
+         protected        |     si      |     si     |            si          |     NO     |
+         package (default)|     si      |     si     |            NO          |     NO     |
+         private          |     si      |     NO     |            NO          |     NO     |
+         -----------------------------------------------------------------------------------
+         */
 
 
     }

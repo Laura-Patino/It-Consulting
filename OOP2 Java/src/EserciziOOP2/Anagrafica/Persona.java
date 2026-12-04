@@ -15,16 +15,16 @@ public class Persona {
 
     public String getCodiceFiscale() { return this.codiceFiscale; }
 
-    boolean setCodiceFiscale(String cf) {
+    public boolean setCodiceFiscale(String cf) {
         if (cf != null && cf.trim().length() == 16) {
             this.codiceFiscale = cf.trim().toUpperCase();
             return true;
         }
-        System.out.println("Codice Fiscale errato o nullo");
+        System.out.println("Codice Fiscale " + cf + "errato o nullo");
         return false;
     }
 
-    String scheda() {
+    public String scheda() {
         return "Nome: " + nome + " Cognome: " + cognome + " (Città: " + citta + ")";
     }
 }
