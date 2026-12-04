@@ -1,4 +1,7 @@
 import EserciziOOP2.Anagrafica.Persona;
+import EserciziOOP2.Dipendente;
+import EserciziOOP2.Dirigente;
+import EserciziOOP2.Impiegato;
 import TestModificatori.Test;
 
 public class Main {
@@ -58,7 +61,7 @@ public class Main {
         //System.out.println("CF: " + p1.codiceFiscale); //private visibile solo all'interno della classe
 
         // Es.1.5
-        System.out.println(p1.scheda());
+        System.out.println("\n" + p1.scheda());
         if (p1.setCodiceFiscale("abc")) {
             System.out.println("Modifica CF completata!");
         }
@@ -80,6 +83,30 @@ public class Main {
          -----------------------------------------------------------------------------------
          */
 
+        // Es. 2.4
+        System.out.println();
+        Dipendente[] dipendenti = {
+                new Dipendente("Luca", 1500),
+                new Impiegato("Anna", 1600, 10),
+                new Dirigente("Marco", 3000, 500),
+                new Impiegato("Sara", 1700, 0)
+        };
+
+        double totaleStipendi = 0;
+        Dipendente dipendentePiuPagato = dipendenti[0];
+
+        for (Dipendente d : dipendenti) {
+            System.out.println(d.info());
+
+            double stipendioNetto = d.calcolaStipendio();
+            System.out.println("> Stipendio Netto: " + stipendioNetto);
+            totaleStipendi += stipendioNetto;
+
+            if (dipendentePiuPagato.calcolaStipendio() < stipendioNetto) {
+                dipendentePiuPagato = d;
+            }
+        }
+        System.out.println("Dipendente più pagato: " + dipendentePiuPagato.getNome());
 
     }
 

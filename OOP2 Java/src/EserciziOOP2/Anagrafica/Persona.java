@@ -20,7 +20,7 @@ public class Persona {
             this.codiceFiscale = cf.trim().toUpperCase();
             return true;
         }
-        System.out.println("Codice Fiscale " + cf + "errato o nullo");
+        System.out.println("Codice Fiscale '" + cf + "' errato o nullo");
         return false;
     }
 

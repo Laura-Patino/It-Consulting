@@ -11,7 +11,7 @@ public class Docente extends Persona {
     }
 
     public String presentati() {
-        return "Prof." + this.cognome; //cognome è protected in Persona
+        return "Prof." + this.cognome + " - " + this.materia; //cognome è protected in Persona
     }
 
     // Es.1.7 Domanda. Perché Docente può leggere cognome ma non codiceFiscale? Come potrebbe ottenere il codice fiscale?
