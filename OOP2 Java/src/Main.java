@@ -1,7 +1,5 @@
+import EserciziOOP2.*;
 import EserciziOOP2.Anagrafica.Persona;
-import EserciziOOP2.Dipendente;
-import EserciziOOP2.Dirigente;
-import EserciziOOP2.Impiegato;
 import TestModificatori.Test;
 
 public class Main {
@@ -53,15 +51,15 @@ public class Main {
         System.out.println("\n---------------ESERCIZI---------------");
 
         // SOLUZIONE ESERCIZI
-        // Es. 1.4
+        System.out.println("\tEs. 1.4/d");
         Persona p1 = new Persona("Laura", "Patino", "Milano", "PTNLLS98R55F200Z");
         System.out.println("Nome: " + p1.nome);
         //System.out.println("Cognome: " + p1.cognome); //protected visibile alle sotto-classi ovunque si trovino
         //System.out.println("Città: " + p1.citta); //package visibile solo all'interno del package di definizione
         //System.out.println("CF: " + p1.codiceFiscale); //private visibile solo all'interno della classe
 
-        // Es.1.5
-        System.out.println("\n" + p1.scheda());
+        System.out.println("\tEs. 1.5/e");
+        System.out.println("Anagrafica: " + p1.scheda());
         if (p1.setCodiceFiscale("abc")) {
             System.out.println("Modifica CF completata!");
         }
@@ -83,8 +81,7 @@ public class Main {
          -----------------------------------------------------------------------------------
          */
 
-        // Es. 2.4
-        System.out.println();
+        System.out.println("\tEs. 2.4/d");
         Dipendente[] dipendenti = {
                 new Dipendente("Luca", 1500),
                 new Impiegato("Anna", 1600, 10),
@@ -108,6 +105,35 @@ public class Main {
         }
         System.out.println("Dipendente più pagato: " + dipendentePiuPagato.getNome());
 
+        // Es.3.5/e
+        //Figura f = new Figura("z"); //classe astratta -> non istanziabile
+        System.out.println("\tEs. 3.6/f");
+        Figura[] figure = {
+                new Rettangolo("Rettangolo", 3, 4),
+                new Cerchio("Cerchio", 2),
+                new Quadrato(5),
+                new Cerchio("Cerchio", 1)
+        };
+
+        Figura figuraConAreaMaggiore = figure[0];
+        double areaTotale = 0;
+        int countCerchi = 0;
+        for (Figura f : figure) {
+            System.out.println(f.descrizione());
+            double area = f.area();
+            areaTotale += area;
+            if (area > figuraConAreaMaggiore.area()) {
+                figuraConAreaMaggiore = f;
+            }
+            if (f instanceof Cerchio) {
+                countCerchi++;
+            }
+        }
+        System.out.println("Totale area: "+ areaTotale);
+        System.out.println("Figura con area maggiore: " + figuraConAreaMaggiore.getNome() +
+                " con area = " + figuraConAreaMaggiore.area());
+        System.out.println("Cerchi creati: " + countCerchi);
+        System.out.println("getClass().getSimpleName() della terza figura: " + figure[2].getClass().getSimpleName());
     }
 
 }
