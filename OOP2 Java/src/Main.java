@@ -3,6 +3,8 @@ import TestModificatori.Test;
 public class Main {
 
     public static void main(String[] args) {
+        //TEORIA
+
         //In linguaggio OOP si poggia su 4 concetti fondamentali
         // - incapsulamento
         // - ereditarietà (ereditare dei metodi parziali e completarli/estenderli)
@@ -44,6 +46,9 @@ public class Main {
         for (Veicolo v : veicoli) {
             System.out.println(v.infoDettagli());
         }
+
+        // SOLUZIONE ESERCIZI
+
 
     }
 
