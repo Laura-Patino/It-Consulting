@@ -1,0 +1,50 @@
+import TestModificatori.Test;
+
+public class Main {
+
+    public static void main(String[] args) {
+        //In linguaggio OOP si poggia su 4 concetti fondamentali
+        // - incapsulamento
+        // - ereditarietà (ereditare dei metodi parziali e completarli/estenderli)
+        // - polimorfismo (ereditare i metodi e modificarli nelle sottoclassi,
+        //          presenza di più metodi co lo stesso nome, ma con firma differente)
+        // - astrazione (classi troppo generiche per rappresentare un oggetto CONCETRO,
+        //          le possiamo definire come classi ASTRATTE)
+
+        //INCAPSULAMENTO
+        // Modificatori di accesso: public, private, protected, package o default
+
+        // TEST MODIFICATORI
+        Test t = new Test("public", "package", "protected", "private");
+        System.out.println("Public: " + t.var1);
+        //ha visibilità ovunque, ma all'interno del package che la ha definita
+        // fuori dal package è come se avesse visibilità privata
+        System.out.println("Package " /*+ t.var2*/);
+        // Protected si accede in una variabile in una classe in cui l'ho definita e in tutte le sotto classi,
+        //anche se si  trovano in package differenti. Main non è una sotto classe di SuperTest
+        System.out.println("Protected " /*+ t.var3*/);
+        //Privato non è mai accessibile al di fuori della classe di definizione
+        System.out.println("Private " /*+ t.var4*/);
+
+        // EREDITARIETà
+        // vantaggi: scrivere meno codice, ereditare attributi e comportamenti,
+        // modifica in un solo punto comune, immagazzinare oggetti diversi dentro una collezione di tipo della classe padre.
+
+        // L'oggetto VEICOLO serve come rappresentazione generica di un insieme di oggetti
+        //Veicolo veicolo = new Veicolo(); NON ha senso creare un oggetto concreto Veicolo
+        Automobile a1 = new Automobile("Fiat", "Panda", "Bianco", 4);
+        Moto m1 = new Moto("Honda", "Hornet", "Rosso", 1);
+        Camper c1 = new Camper("ciao", "hello", "Nero", 3);
+        Veicolo[] veicoli = {a1, m1, c1};
+
+        Veicolo vi = a1; //Tipo apparente = Veicolo, Tipo Concreto = Automobile
+        System.out.println(vi.getClass().getName()); //getClass() return il tipo concreto
+
+        System.out.println("------------------------------");
+        for (Veicolo v : veicoli) {
+            System.out.println(v.infoDettagli());
+        }
+
+    }
+
+}
