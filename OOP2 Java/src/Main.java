@@ -134,6 +134,33 @@ public class Main {
                 " con area = " + figuraConAreaMaggiore.area());
         System.out.println("Cerchi creati: " + countCerchi);
         System.out.println("getClass().getSimpleName() della terza figura: " + figure[2].getClass().getSimpleName());
+
+        System.out.println("\tEs. 4.4/d");
+        Animale[] animali = {
+                new Cane("Rex"),
+                new Gatto("Tom"),
+                new Uccello("Tweety"),
+                new Cane("Fido"),
+                new Gatto("Luna")
+        };
+        for (Animale a : animali) {
+            System.out.println(a.presentazione());
+//            switch (a) {
+//                case Cane c: c.riportaPalla(); break;
+//                case Gatto g: g.fareLeFusa(); break;
+//                case Uccello u: u.vola(); break;
+//                default:
+//                    System.out.println("Animale non riconosciuto");
+//            }
+            switch (a) {
+                case Cane cane -> System.out.println(cane.riportaPalla());
+                case Gatto gatto -> System.out.println(gatto.fareLeFusa());
+                case Uccello uccello -> System.out.println(uccello.vola());
+                default -> System.out.println("Animale non riconosciuto");
+            }
+        }
+
+        //TODO ES 4.e
     }
 
 }
