@@ -1,6 +1,13 @@
 import EserciziOOP2.*;
 import EserciziOOP2.Anagrafica.Persona;
+import EserciziOOP2.BibliotecaMultimediale.Album;
+import EserciziOOP2.BibliotecaMultimediale.Film;
+import EserciziOOP2.BibliotecaMultimediale.Libro;
+import EserciziOOP2.BibliotecaMultimediale.Media;
 import TestModificatori.Test;
+
+import java.io.File;
+import java.time.LocalDate;
 
 public class Main {
 
@@ -185,6 +192,55 @@ public class Main {
             overriding = stessa firma di un meto della super classe, ma implementazione nuova nella sottoclasse.
             La sotto-classe ridefinire un metodo ereditato per cambiarne il comportamento.
          */
+
+        System.out.println("\tEs. 5.5/e");
+        Media[] medias = {
+                new Libro("Il nome della rosa", 1980, "Eco", 512),
+                new Film("Il padrino", 1972, 175),
+                new Album("Kind of Blue", 1959, 5),
+                new Libro("Dispense Java", 2026, "Rossi", 150)
+        };
+        LocalDate giornoPrestito = LocalDate.of(2026, 11, 1);
+        medias[0].presta(giornoPrestito);
+        medias[1].presta(giornoPrestito);
+        medias[2].presta(giornoPrestito);
+        medias[3].presta(giornoPrestito);
+
+        System.out.println("\tEs. 5.6/f e 5.7/g");
+        LocalDate oggi = LocalDate.of(2026, 12, 4);
+        double totPenale = 0;
+        int countLibri = 0;
+        int countFilm = 0;
+        int countAlbum = 0;
+
+        for (Media m : medias) {
+            System.out.println(m.info());
+            double penale = m.calcolaPenale(oggi);
+            System.out.println("\tScadenza: " + m.getScadenzaPrestito() +
+                    "\n\tPenale ("+ m.getPenalGiornaliera() +" x giorno): " + penale + " euro.");
+            totPenale += penale;
+
+            if (m instanceof Album) {
+                countAlbum++;
+                if (penale == 0) {
+                    System.out.println("\t> Non hai nessuna penale per l'Album!");
+                } else {
+                    System.out.println("\t> Hai una penale per l'Album.");
+                }
+            } else if (m instanceof Libro) {
+                countLibri++;
+            } else if (m instanceof Film) {
+                countFilm++;
+            } else {
+                System.out.println("Media non riconosciuto");
+            }
+        }
+        System.out.println();
+        System.out.println("Totale penale da pagare: " + totPenale);
+        System.out.println("Totale media creati: " + Media.getMediaCreati());
+        System.out.println("Album: " + countAlbum);
+        System.out.println("Film: " + countFilm);
+        System.out.println("Libri: " + countLibri);
 
     }
 
