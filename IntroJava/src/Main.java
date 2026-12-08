@@ -254,7 +254,7 @@ public class Main {
             j++;
         }
 
-        // LocalData
+        // LocalDate
         LocalDate oggi = LocalDate.now();
         LocalDate data = LocalDate.of(2026, 11, 5);
         System.out.println(oggi);
@@ -267,7 +267,5 @@ public class Main {
         System.out.println(oggi.minusDays(7));
         System.out.println(oggi.plusMonths(7));
         System.out.println(oggi.plusYears(1));
-
-
     }
 }
