@@ -152,6 +152,10 @@ public class Main {
 //                default:
 //                    System.out.println("Animale non riconosciuto");
 //            }
+            /*if (a instanceof Cane) {
+                Cane c = (Cane)a; //oppure a instanceof Cane c
+                c.riportaPalla();
+            }*/
             switch (a) {
                 case Cane cane -> System.out.println(cane.riportaPalla());
                 case Gatto gatto -> System.out.println(gatto.fareLeFusa());
@@ -160,7 +164,28 @@ public class Main {
             }
         }
 
-        //TODO ES 4.e
+        //ES 4.e
+        System.out.println("\tEs. 4.5/e");
+        System.out.println(
+            animali[0].nutri("croccantini") + "\n" +
+            animali[1].nutri("pesce", 50) + "\n" +
+            animali[2].nutri(30, "semi")
+        );
+        //animali[2].nutri(50, 30); //signature inesistenti
+        //animali[2].nutri("pesce", "50");
+
+        // Es 4.f
+        /* Cosa succede se eseguo:
+            Gatto g = (Gatto) animali[0];
+        animali[0] è un Cane, questo creerebbe un ClassCastException
+
+        Differenza tra overriding (tra classi) e overloading (nella stessa classe)?
+            overloading = stesso nome di un metodo, ma con parametri diversi (per numero, tipo o ordine).
+            Il compilatore sceglie quale chiamare in base agli argomenti passati, in fase di compilazione.
+            overriding = stessa firma di un meto della super classe, ma implementazione nuova nella sottoclasse.
+            La sotto-classe ridefinire un metodo ereditato per cambiarne il comportamento.
+         */
+
     }
 
 }
