@@ -7,7 +7,7 @@ altrimenti restituisce false); `String scheda()`, che restituisce nome cognome (
 3) Creare il package scuola con la `classe Docente extends Persona`: attributo `private String materia`,
 costruttore che richiama super(...) e metodo `String presentati()` che restituisce:
 
-    Prof. <cognome> - <materia> leggendo direttamente l'attributo cognome.
+    Prof. <\cognome> - <\materia> leggendo direttamente l'attributo cognome.
 4) Nel Main (package di default, con gli import necessari) creare una Persona e provare, una per volta,
 le letture p.nome, p.citta, p.cognome, p.codiceFiscale. Annotare quali compilano, leggere i messaggi del compilatore e commentare le righe errate.
 5) Stampare `p.scheda()`, poi l'esito di `setCodiceFiscale("abc")` e di `setCodiceFiscale(" rssmra80a01l117y ")` e infine `getCodiceFiscale()`.
@@ -16,8 +16,9 @@ per ciascuno, indicare se l'accesso è consentito dalla stessa classe, da una cl
 7) Domanda: perché Docente può leggere cognome ma non codiceFiscale? Come potrebbe ottenere il codice fiscale?
 
 # Esercizio 2 – Ereditarietà
-1) Creare la classe Dipendente con attributi `private String nome` e `private double stipendioBase`, un costruttore, i getter, il metodo `double calcolaStipendio()` (restituisce lo stipendio base) e
-`String info()` che restituisce Dipendente <nome> | stipendio: <stipendio>.
+1) Creare la classe Dipendente con attributi `private String nome` e `private double stipendioBase`, un costruttore, i getter, il metodo `double calcolaStipendio()` 
+(restituisce lo stipendio base) e
+`String info()` che restituisce Dipendente <\nome> | stipendio: <\stipendio>.
 2) Creare `Impiegato extends Dipendente` con `private int oreStraordinario` e la costante `private static final double TARIFFA_STRAORDINARIO = 12.0;`. Ridefinire `calcolaStipendio()`
 usando `super.calcolaStipendio()` più le ore di straordinario pagate alla tariffa, e ridefinire `info()` indicando anche le ore.
 3) Creare `Dirigente extends Dipendente` con `private double bonus`; `calcolaStipendio()` aggiunge il bonus allo stipendio base; `info()` indica anche il bonus.
@@ -28,7 +29,8 @@ Con un for-each stampare info() di ciascuno, calcolare il costo totale degli sti
 
 # Esercizio 3 – Astrazione
 1) Creare la classe `abstract Figura` con `private String nome`, un costruttore, `getNome()`,
-i metodi astratti `double area()` e `double perimetro()` e il metodo concreto `String descrizione()` che restituisce <nome> | area: <area> | perimetro: <perimetro> richiamando i due metodi astratti.
+i metodi astratti `double area()` e `double perimetro()` e il metodo concreto `String descrizione()` che 
+restituisce <\nome> | area: <\area> | perimetro: <\perimetro> richiamando i due metodi astratti.
 2) Creare `Rettangolo extends Figura` con base e altezza (costruttore con nome, base, altezza)
 e implementare `area()` e `perimetro()`.
 3) Creare `Quadrato extends Rettangolo` con un costruttore a un solo parametro (lato) che richiama super("Quadrato", lato, lato), senza ridefinire nessun metodo.
@@ -42,7 +44,7 @@ Perché Quadrato non deve ridefinire area()?
 # Esercizio 4 – Polimorfismo: overriding, overloading e cast
 1) Creare la classe abstract Animale con private String nome, un costruttore, `getNome()`,
 il metodo astratto String verso() e il metodo concreto String presentazione() che restituisce
-Sono <nome> e faccio: <verso>.
+Sono <\nome> e faccio: <\verso>.
 2) Aggiungere tre versioni sovraccaricate di nutri: nutri(String cibo), nutri(String cibo, int grammi)
 e nutri(int grammi, String cibo); ognuna stampa il proprio tipo di firma e cosa mangia l'animale.
 3) Creare Cane (verso Bau, metodo String riportaPalla()), Gatto (verso Miao, metodo String fareLeFusa())
