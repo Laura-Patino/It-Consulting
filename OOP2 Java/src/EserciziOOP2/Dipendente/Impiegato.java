@@ -1,4 +1,4 @@
-package EserciziOOP2;
+package EserciziOOP2.Dipendente;
 
 public class Impiegato extends Dipendente{
     private int oreStraordinario;

@@ -4,9 +4,11 @@ import EserciziOOP2.BibliotecaMultimediale.Album;
 import EserciziOOP2.BibliotecaMultimediale.Film;
 import EserciziOOP2.BibliotecaMultimediale.Libro;
 import EserciziOOP2.BibliotecaMultimediale.Media;
+import EserciziOOP2.Dipendente.Dipendente;
+import EserciziOOP2.Dipendente.Dirigente;
+import EserciziOOP2.Dipendente.Impiegato;
 import TestModificatori.Test;
 
-import java.io.File;
 import java.time.LocalDate;
 
 public class Main {
